@@ -1,30 +1,40 @@
 # sigmastar-sdk
 
-Pre-compiled SigmaStar Infinity6C MI kernel module and firmware payload, used to build
-Thingino firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras.
+The kernel side of the SigmaStar Infinity6C MI vendor stack, used to build Thingino
+firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras. Userspace lives in
+`sigmastar-lib`.
 
-> **Status: planning.** No binaries are pushed yet. This README states the intended
+> **Status: planning.** No payload is pushed yet. This README states the intended
 > contents and layout for maintainer review before the repo is populated.
 
 ## Contents (planned)
 
-- `mi.ko` — the monolithic SigmaStar MI kernel module (per kernel release)
-- sensor drivers (the `ms_cus_sensor` / `cus` modules)
-- IQ binaries (`iqfile/`, the ISP tuning tables)
-- VENC firmware and modparam files
+Mixed, like `thingino/ingenic-sdk` — prebuilt vendor binaries alongside source
+compiled at build time:
+
+- **Prebuilt MI kernel modules** — `mi.ko` and the per-module objects (proprietary),
+  keyed by kernel release + drop + libc + gcc.
+- **Sensor drivers (source)** — the SigmaStar `ms_cus_sensor` framework (`sensor-src/`),
+  compiled at build time. `sensor_config.c` is **GPL-2.0+**; the SigmaStar sensor
+  drivers themselves are `MODULE_LICENSE("Proprietary")`; the GC8613 driver is ours,
+  **GPL-2.0**.
+- **Runtime blobs** (per drop) — `iqfile/` (ISP tuning), `venc_fw/` (encoder firmware,
+  e.g. `chagall.bin`), `modparam/`, `sensor-iq/` (per-sensor tuning).
 
 The "1230" drop for kernel 5.10.61.
 
 ## Layout
 
-By SoC family (family is the top-level key, matching the vendor drop):
+Family-keyed, matching the vendor drop and the package `.mk`:
 
 ```text
-infinity6c/kmod-<kernel>-<drop>-<libc>-<gccver>/
+infinity6c/
+  kmod-<krel>-<drop>-<libc>-<gcc>/   # prebuilt MI modules
+  sensor-src/                        # sensor framework (source)
+  iqfile/<drop>/  venc_fw/<drop>/  modparam/<drop>/  sensor-iq/<drop>/
 ```
 
-e.g. `infinity6c/kmod-5.10.61-1230-uclibc-9.1.0/`. uClibc only — no per-libc
-subdivision beyond the drop's own naming.
+e.g. `infinity6c/kmod-5.10.61-1230-uclibc-9.1.0/`.
 
 ## Consumed by
 
@@ -33,9 +43,9 @@ pinned by commit SHA.
 
 ## License & provenance
 
-The repository packaging (this README and the layout) is **MIT** — see `LICENSE`.
-The pre-compiled SigmaStar MI kernel module, drivers, IQ and firmware payload are
-**vendor-proprietary**: collected from public sources (redistributed at
-`johnchia/sigmastar-sdk`, pin `bdfbbdd67`), shared for development. SigmaStar grants
-no public license for them; mind any licensing restrictions that apply to the vendor
-binaries.
+**GPL-2.0+** (see `LICENSE`) — the repo contains GPL source (the `ms_cus_sensor`
+framework's `sensor_config.c`, GPL-2.0+; the GC8613 driver, GPL-2.0). The **prebuilt
+MI kernel modules and the SigmaStar sensor drivers are vendor-proprietary**
+(`MODULE_LICENSE("Proprietary")`), redistributed from public sources
+(`johnchia/sigmastar-sdk`, pin `bdfbbdd67`); SigmaStar grants no public license for
+those.
