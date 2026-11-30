@@ -4,10 +4,7 @@ The kernel side of the SigmaStar Infinity6C MI vendor stack, used to build Thing
 firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras. Userspace lives in
 `sigmastar-lib`.
 
-> **Status: planning.** No payload is pushed yet. This README states the intended
-> contents and layout for maintainer review before the repo is populated.
-
-## Contents (planned)
+## Contents
 
 Mixed, like `thingino/ingenic-sdk` — prebuilt vendor binaries alongside source
 compiled at build time:
@@ -16,8 +13,8 @@ compiled at build time:
   keyed by kernel release + drop + libc + gcc.
 - **Sensor drivers (source)** — the SigmaStar `ms_cus_sensor` framework (`sensor-src/`),
   compiled at build time. `sensor_config.c` is **GPL-2.0+**; the SigmaStar sensor
-  drivers themselves are `MODULE_LICENSE("Proprietary")`; the GC8613 driver is ours,
-  **GPL-2.0**.
+  drivers themselves are `MODULE_LICENSE("Proprietary")`. (The GC8613 driver, GPL-2.0,
+  is ours and is added downstream by the firmware as a patch — not shipped here.)
 - **Runtime blobs** (per drop) — `iqfile/` (ISP tuning), `venc_fw/` (encoder firmware,
   e.g. `chagall.bin`), `modparam/`, `sensor-iq/` (per-sensor tuning).
 
@@ -43,9 +40,9 @@ pinned by commit SHA.
 
 ## License & provenance
 
-**GPL-2.0+** (see `LICENSE`) — the repo contains GPL source (the `ms_cus_sensor`
-framework's `sensor_config.c`, GPL-2.0+; the GC8613 driver, GPL-2.0). The **prebuilt
-MI kernel modules and the SigmaStar sensor drivers are vendor-proprietary**
-(`MODULE_LICENSE("Proprietary")`), redistributed from public sources
-(`johnchia/sigmastar-sdk`, pin `bdfbbdd67`); SigmaStar grants no public license for
-those.
+**GPL-2.0+** (see `LICENSE`) — the repo contains GPL source: the `ms_cus_sensor`
+framework's `sensor_config.c` (GPL-2.0+). The **prebuilt MI kernel modules and the
+SigmaStar sensor drivers are vendor-proprietary** (`MODULE_LICENSE("Proprietary")`),
+redistributed from public sources (`johnchia/sigmastar-sdk`, pin `bdfbbdd67`);
+SigmaStar grants no public license for those. (The GC8613 driver, GPL-2.0, is added
+downstream by the firmware as a patch — not shipped here.)
