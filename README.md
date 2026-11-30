@@ -1,8 +1,7 @@
 # sigmastar-sdk
 
 The kernel side of the SigmaStar Infinity6C MI vendor stack, used to build Thingino
-firmware for SigmaStar Infinity6C (SSC377 / SSC378) cameras. Userspace lives in
-`sigmastar-lib`.
+firmware for SigmaStar Infinity6C cameras. Userspace lives in `sigmastar-lib`.
 
 ## Contents
 
