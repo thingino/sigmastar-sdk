@@ -1,0 +1,57 @@
+Where each file under infinity6c/ comes from
+=============================================
+
+Release 1230
+------------
+
+The vendor files are one release of SigmaStar's Infinity6C media stack,
+built 2024-12-30 (module build stamps 20241230152522 to 152540), for Linux
+5.10.61 with uClibc and GCC 9.1.0. They were taken from the second root
+filesystem of a camera's shipped firmware: an SSC377QE board with an IMX335
+sensor. The modules came from /config/modules/5.10/, the tuning files from
+/config/iqfile/, and the encoder firmware from beside them. They are
+unchanged.
+
+    021dc20264070b75767c8e1208f75365  kmod-5.10.61-1230-uclibc-9.1.0/mi.ko
+    ef0da32a0983fd349f2bf266a4c57ecf  kmod-5.10.61-1230-uclibc-9.1.0/sensor_imx307_mipi.ko
+    af500e5603fa6c47c103814debca7618  kmod-5.10.61-1230-uclibc-9.1.0/sensor_imx335_mipi.ko
+    68bd2cafe89c641ad027ddbb1bbe48cc  venc_fw/1230/chagall.bin
+    5192b45f6ef2dbeaa8e46bf40fd9747a  iqfile/1230/iqfile0.bin
+    ab3de24d4e44062765db4136cbf10e95  iqfile/1230/isp_api.xml
+    8db0dd513f76cd0c87b586ee83421e29  modparam/1230/modparam.json
+    71adb4a117f7b57ee611e63509b0d4f0  sensor-iq/1230/imx335.bin
+
+The two prebuilt sensor modules were renamed from the camera's
+imx307_MIPI.ko and imx335_MIPI.ko to the names the loader uses
+(sensor_<sensor>_mipi.ko). The firmware installs them over any source-built
+module of the same name, because they are the ones proven against this
+release's mi.ko.
+
+What to know about them
+-----------------------
+
+- vermagic is "5.10.61 preempt mod_unload ARMv7 thumb2 p2v8". The kernel
+  has CONFIG_MODVERSIONS off, so nothing at load time catches a module from
+  another release. The directory name records the full flavour for that
+  reason.
+- mi.ko holds the whole media stack in one module and exports no GPL-only
+  symbol. It takes g_ModParamPath (the modparam.json path) and the encoder
+  firmware path as drv_codec40_common.fw_load_path.
+- chagall.bin is checked against mi.ko's encoder driver: a file from
+  another release is refused.
+- imx335.bin carries a major version that the ISP checks. A file from an
+  older release is refused, and the ISP falls back to its generic tuning.
+- mi.ko reads iqfile0.bin through libcus3a.so (sigmastar-lib, the same
+  release). isp_api.xml is not read at run time.
+
+sensor-src/
+-----------
+
+The drivers in sensor-src/ (GC4653, IMX415) and its Makefile are GPL-2.0
+and were written for this repository. Each driver was written from a
+specification of facts: the sensor's register tables, gain tables, timing
+and power sequence, the framework's interface (the handle layout of this
+release's mi.ko and its registration calls), and the behaviour of the
+earlier driver for the same sensor, so that they behave the same. They
+take no code from any other driver. They build against the framework
+headers of the firmware's sigmastar-sensor-headers package.
