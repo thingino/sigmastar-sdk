@@ -23,4 +23,4 @@ Everything under `kmod-*`, `iqfile`, `venc_fw`, `modparam` and `sensor-iq` belon
 ## Licences
 
 - **Sensor drivers and the Makefile** in `sensor-src/`: GPL-2.0, written for this repository (see `LICENSE`).
-- **Prebuilt modules and binary files** (`mi.ko`, the two prebuilt sensor modules, `chagall.bin`, `iqfile0.bin`, `isp_api.xml`, `modparam.json`, `imx335.bin`): SigmaStar's, taken from a camera's shipped firmware and redistributed as they are, for use with that hardware. No licence from SigmaStar comes with them. See `infinity6c/PROVENANCE`.
+- **Prebuilt modules and binary files** (`mi.ko`, the two prebuilt sensor modules, `chagall.bin`, `iqfile0.bin`, `isp_api.xml`, `modparam.json`, `imx335.bin`): SigmaStar's, redistributed as they are from the public [`johnchia/sigmastar-sdk`](https://github.com/johnchia/sigmastar-sdk) drop, which took them from a camera's shipped firmware, for use with that hardware. No licence from SigmaStar comes with them. See `infinity6c/PROVENANCE`.

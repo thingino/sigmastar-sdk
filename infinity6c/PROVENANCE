@@ -5,12 +5,13 @@ Release 1230
 ------------
 
 The vendor files are one release of SigmaStar's Infinity6C media stack,
-built 2024-12-30 (module build stamps 20241230152522 to 152540), for Linux
-5.10.61 with uClibc and GCC 9.1.0. They were taken from the second root
-filesystem of a camera's shipped firmware: an SSC377QE board with an IMX335
-sensor. The modules came from /config/modules/5.10/, the tuning files from
-/config/iqfile/, and the encoder firmware from beside them. They are
-unchanged.
+built 2024-12-30 (mi.ko's build stamps run from 20241230152522 to 152540),
+for Linux 5.10.61 with uClibc and GCC 9.1.0. They are redistributed,
+unchanged, from the public johnchia/sigmastar-sdk drop (bdfbbdd67), which
+says it took them from the second root filesystem of a camera's shipped
+firmware: an SSC377QE board with an IMX335 sensor, the modules from
+/config/modules/5.10/, the tuning files from /config/iqfile/ and the encoder
+firmware from beside them. The checksums below are those of that drop.
 
     021dc20264070b75767c8e1208f75365  kmod-5.10.61-1230-uclibc-9.1.0/mi.ko
     ef0da32a0983fd349f2bf266a4c57ecf  kmod-5.10.61-1230-uclibc-9.1.0/sensor_imx307_mipi.ko
@@ -42,7 +43,7 @@ What to know about them
 - imx335.bin carries a major version that the ISP checks. A file from an
   older release is refused, and the ISP falls back to its generic tuning.
 - mi.ko reads iqfile0.bin through libcus3a.so (sigmastar-lib, the same
-  release). isp_api.xml is not read at run time.
+  release). isp_api.xml is installed with it but not read at run time.
 
 sensor-src/
 -----------

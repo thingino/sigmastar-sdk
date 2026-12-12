@@ -6,7 +6,8 @@
 # from the kernel tree named by KSRC.
 
 ifneq ($(KERNELRELEASE),)
-obj-m := $(patsubst %.c,%.o,$(notdir $(wildcard $(src)/sensor_*.c)))
+# kbuild leaves sensor_*.mod.c beside the sources; they are not drivers.
+obj-m := $(patsubst %.c,%.o,$(filter-out %.mod.c,$(notdir $(wildcard $(src)/sensor_*.c))))
 ccflags-y := -I$(src)/include -I$(KSRC)/drivers/sstar/include
 else
 modules modules_install clean:
